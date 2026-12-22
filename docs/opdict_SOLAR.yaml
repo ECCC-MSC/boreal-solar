@@ -1,0 +1,187 @@
+# Draft entries for ops.variable_dictionary.yaml (VarCom / dictop)
+# Target repository: operational dictionary (dictop)
+# Schema: msc-nwep-parameter-definitions_pretty.yaml (v3.0.0)
+#
+# Notes:
+# - Uses existing dictionary unit anchors: `*unit_1_hour_000` ("h"),
+#   `*unit_1_degree_000` ("deg"), and `*unit_nil` ("nil").
+# - `CX` ("Cosine of the solar angle", range [-1.0, 1.0], *unit_nil) already exists
+#   operationally in `ops.variable_dictionary.yaml`; `boreal-solar` reuses `CX` as
+#   the FST nomvar for `cos_sza`.
+# - `RC` already exists operationally as "Convective precipitation rate" (m/s),
+#   so `boreal-solar` uses `SLRG` as the FST nomvar for `solar_regime`.
+# - `DAYL` uses `*unit_1_hour_000` ([0.0, 24.0] h) in ops.variable_dictionary.yaml
+#   because no minute unit anchor is defined there; in Python, `duration_units`
+#   defaults to `"minutes"` (`0..1440`) for `pywings` `DAY_LENGTH` parity.
+
+parameters:
+  SUNR:
+    status: "operational"
+    created: "2026-12-17"
+    updated: "2026-12-17"
+    source: "CMDS/boreal-solar"
+    title: &description_parameter_SUNR
+      fr: "Heure du lever du soleil (UTC)"
+      en: "Sunrise time (UTC)"
+    description:
+      fr: "Heure décimale UTC du lever du soleil pour le jour de référence et le seuil de dépression solaire configurés (NaN en cas de jour ou de nuit polaire)."
+      en: "UTC decimal hour of sunrise for the configured reference day and solar depression threshold (NaN during polar day or polar night)."
+    pack: 16
+    units: *unit_1_hour_000
+    mappings:
+      cf: null
+      opendata: "SunriseTimeUTC"
+      wmo: null
+    domain:
+      type: "real"
+      range:
+        precision: null
+        magnitude: null
+        min: 0.0
+        max: 24.0
+
+  SUNS:
+    status: "operational"
+    created: "2026-12-17"
+    updated: "2026-12-17"
+    source: "CMDS/boreal-solar"
+    title: &description_parameter_SUNS
+      fr: "Heure du coucher du soleil (UTC)"
+      en: "Sunset time (UTC)"
+    description:
+      fr: "Heure décimale UTC du coucher du soleil pour le jour de référence et le seuil de dépression solaire configurés (NaN en cas de jour ou de nuit polaire)."
+      en: "UTC decimal hour of sunset for the configured reference day and solar depression threshold (NaN during polar day or polar night)."
+    pack: 16
+    units: *unit_1_hour_000
+    mappings:
+      cf: null
+      opendata: "SunsetTimeUTC"
+      wmo: null
+    domain:
+      type: "real"
+      range:
+        precision: null
+        magnitude: null
+        min: 0.0
+        max: 24.0
+
+  DAYL:
+    status: "operational"
+    created: "2026-12-17"
+    updated: "2026-12-17"
+    source: "CMDS/boreal-solar"
+    title: &description_parameter_DAYL
+      fr: "Durée du jour"
+      en: "Daylight duration"
+    description:
+      fr: "Durée astronomique du jour entre le lever et le coucher du soleil (0 en nuit polaire, 24 h en jour polaire)."
+      en: "Astronomical duration of daylight between sunrise and sunset (0 during polar night, 24 h during polar day)."
+    pack: 16
+    units: *unit_1_hour_000
+    mappings:
+      cf: null
+      opendata: "DaylightDuration"
+      wmo: null
+    domain:
+      type: "real"
+      range:
+        precision: null
+        magnitude: null
+        min: 0.0
+        max: 24.0
+
+  SLRG:
+    status: "operational"
+    created: "2026-12-17"
+    updated: "2026-12-17"
+    source: "CMDS/boreal-solar"
+    title: &description_parameter_SLRG
+      fr: "Régime solaire diurne"
+      en: "Diurnal solar regime"
+    description:
+      fr: "Indicateur de régime solaire : -1 = nuit polaire, 0 = cycle normal lever/coucher, +1 = jour polaire (soleil de minuit)."
+      en: "Solar regime code: -1 = polar night, 0 = normal sunrise/sunset cycle, +1 = polar day (midnight sun)."
+    pack: 8
+    units: *unit_nil
+    mappings:
+      cf: null
+      opendata: "SolarRegime"
+      wmo: null
+    domain:
+      type: "integer"
+      range:
+        min: -1
+        max: 1
+
+  J_N:
+    status: "operational"
+    created: "2026-12-17"
+    updated: "2026-12-17"
+    source: "CMDS/boreal-solar"
+    title: &description_parameter_J_N
+      fr: "Masque jour/nuit"
+      en: "Day/night mask"
+    description:
+      fr: "Indicateur binaire de clarté solaire à l'heure de validité (1 = jour, élévation géométrique >= seuil de dépression ; 0 = nuit)."
+      en: "Binary daylight indicator at valid time (1 = day, geometric solar elevation >= depression threshold; 0 = night)."
+    pack: 8
+    units: *unit_nil
+    mappings:
+      cf: null
+      opendata: "IsDaylight"
+      wmo: null
+    domain:
+      type: "integer"
+      range:
+        min: 0
+        max: 1
+
+  SELV:
+    status: "operational"
+    created: "2026-12-17"
+    updated: "2026-12-17"
+    source: "CMDS/boreal-solar"
+    title: &description_parameter_SELV
+      fr: "Angle d'élévation solaire"
+      en: "Solar elevation angle"
+    description:
+      fr: "Hauteur angulaire du centre du Soleil au-dessus de l'horizon (avec correction de réfraction atmosphérique lorsque activée)."
+      en: "Angular height of the solar center above the horizon (with atmospheric refraction correction when enabled)."
+    pack: 16
+    units: *unit_1_degree_000
+    mappings:
+      cf: "solar_elevation_angle"
+      opendata: "SolarElevationAngle"
+      wmo: null
+    domain:
+      type: "real"
+      range:
+        precision: null
+        magnitude: null
+        min: -90.0
+        max: 90.0
+
+  SAZM:
+    status: "operational"
+    created: "2026-12-17"
+    updated: "2026-12-17"
+    source: "CMDS/boreal-solar"
+    title: &description_parameter_SAZM
+      fr: "Angle d'azimut solaire"
+      en: "Solar azimuth angle"
+    description:
+      fr: "Angle d'azimut du Soleil mesuré dans le sens horaire à partir du nord géographique (0 à 360 degrés)."
+      en: "Solar azimuth angle measured clockwise from true north (0 to 360 degrees)."
+    pack: 16
+    units: *unit_1_degree_000
+    mappings:
+      cf: "solar_azimuth_angle"
+      opendata: "SolarAzimuthAngle"
+      wmo: null
+    domain:
+      type: "real"
+      range:
+        precision: null
+        magnitude: null
+        min: 0.0
+        max: 360.0
