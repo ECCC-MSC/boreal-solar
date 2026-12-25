@@ -24,7 +24,7 @@ from boreal.solar.xarray_api import add_solar_info_to_ds, attach_solar, solar_in
 try:
     __version__ = version("boreal-solar")
 except PackageNotFoundError:
-    __version__ = "2026.12.0.dev0"
+    __version__ = "2026.12.0"
 
 __all__ = [
     "TWILIGHT_DEPRESSIONS",

@@ -33,14 +33,10 @@ export CONDA_TEST_CHANNEL="${CHANNEL_ROOT}"
 work="$(pixi_conda_test_workdir "${PY}")-${SOURCE}"
 rm -rf "${work}"
 
-cat > "${work}_prep" <<EOF
-EOF
-rm -f "${work}_prep"
-
 mkdir -p "${work}"
 cat > "${work}/pixi.toml" <<EOF
 [workspace]
-channels = ["file://${CHANNEL_ROOT}", "file://${BOREAL_SOLAR_PUBLISH_DIR}", "${BOREAL_SOLAR_MAX_CHANNEL}", "fortiers", "conda-forge"]
+channels = ["file://${CHANNEL_ROOT}", "${BOREAL_SOLAR_MAX_CHANNEL}", "fortiers", "conda-forge"]
 platforms = ["linux-64"]
 channel-priority = "disabled"
 
